@@ -4,5 +4,6 @@ Requires=lipstick.service
 After=lipstick.service
 
 [Service]
+Environment=QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=wayland-0
 ExecStart=/usr/bin/glacier-settings -p
 Restart=always
