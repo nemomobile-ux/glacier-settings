@@ -115,6 +115,18 @@ Page {
 
             Label{
                 width: parent.width
+                text: qsTr("Device")
+                font.pixelSize: Theme.fontSizeSmall
+                font.bold: true
+            }
+
+            Label{
+                width: parent.width
+                text: deviceInfo.prettyName
+            }
+
+            Label{
+                width: parent.width
                 text: qsTr("Vendor")
                 font.pixelSize: Theme.fontSizeSmall
                 font.bold: true
@@ -122,11 +134,12 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.vendorName !== "" ? aboutSettings.vendorName : qsTr("n/a")
+                text: aboutSettings.vendorName !== "" ? aboutSettings.vendorName : deviceInfo.manufacturer
             }
 
             Label{
                 width: parent.width
+                visible: aboutSettings.vendorVersion !== ""
                 text: qsTr("Vendor version")
                 font.pixelSize: Theme.fontSizeSmall
                 font.bold: true
@@ -134,11 +147,13 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.vendorVersion !== "" ? aboutSettings.vendorVersion : qsTr("n/a")
+                visible: aboutSettings.vendorVersion !== ""
+                text: aboutSettings.vendorVersion
             }
 
             Label{
                 width: parent.width
+                visible: aboutSettings.softwareVersion !== ""
                 text: qsTr("Software version")
                 font.pixelSize: Theme.fontSizeSmall
                 font.bold: true
@@ -146,7 +161,8 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.softwareVersion !== "" ? aboutSettings.softwareVersion : qsTr("n/a")
+                visible: aboutSettings.softwareVersion !== ""
+                text: aboutSettings.softwareVersion
             }
 
             Label{
