@@ -126,6 +126,7 @@ ApplicationWindow{
         }
 
         ScrollDecorator {
+            parent: mainMenuFlickable
             flickable: mainMenuFlickable
         }
     }
