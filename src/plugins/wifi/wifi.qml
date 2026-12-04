@@ -43,8 +43,8 @@ Page {
         property string networkName
         onPoweredChanged: {
             wifiTimer.stop();
-            columnCheckBox.indeterminate = false
-            columnCheckBox.checked = networkingModel.powered
+            wifiEnable.indeterminate = false
+            wifiEnable.checked = networkingModel.powered
         }
     }
 
