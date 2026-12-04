@@ -1,9 +1,12 @@
 [Unit]
-Description=Glacier dialer application
-Requires=lipstick.service
-After=lipstick.service
+Description=Glacier settings application
+Requisite=graphical-session.target
+PartOf=graphical-session.target
+After=graphical-session.target
 
 [Service]
-Environment=QT_QPA_PLATFORM=wayland WAYLAND_DISPLAY=wayland-0
 ExecStart=/usr/bin/glacier-settings -p
 Restart=always
+
+[Install]
+WantedBy=graphical-session.target
