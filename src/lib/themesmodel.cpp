@@ -28,7 +28,7 @@ ThemesModel::ThemesModel(QObject* parent)
     m_hash.insert(Qt::UserRole, QByteArray("name"));
     m_hash.insert(Qt::UserRole + 1, QByteArray("path"));
 
-    QDir imagesPathDir = QDir("/usr/lib/qt/qml/QtQuick/Controls/Styles/Nemo/themes/");
+    QDir imagesPathDir = QDir("/usr/share/themes/");
     imagesPathDir.setNameFilters(QStringList("*.json"));
     const QFileInfoList& list = imagesPathDir.entryInfoList();
 
