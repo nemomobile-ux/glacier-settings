@@ -41,6 +41,8 @@ ApplicationWindow{
     }
 
     property bool defaultPluginPending: false
+    // The About page that openDefaultPlugin() opened, while it is still on the stack
+    property Item defaultPluginPage: null
 
     function openDefaultPlugin() {
         // In landscape the main menu is a permanent side panel, so the root grid
@@ -52,8 +54,16 @@ ApplicationWindow{
         defaultPluginPending = true
         // This page is restored automatically, so it must appear without the
         // StackView slide animation (especially visible at application startup).
-        pageStack.push(Qt.resolvedUrl("file:///usr/share/glacier-settings/plugins/about/about.qml"),
-                       {}, Controls.StackView.Immediate)
+        defaultPluginPage = pageStack.push(Qt.resolvedUrl("file:///usr/share/glacier-settings/plugins/about/about.qml"),
+                                           {}, Controls.StackView.Immediate)
+    }
+
+    // In portrait the main menu is the root page again
+    function closeDefaultPlugin() {
+        if (defaultPluginPage && pageStack.depth === 2 && pageStack.currentItem === defaultPluginPage) {
+            pageStack.pop(null, Controls.StackView.Immediate)
+        }
+        defaultPluginPage = null
     }
 
     Connections {
@@ -73,7 +83,9 @@ ApplicationWindow{
     }
 
     onIsUiPortraitChanged: {
-        if (!isUiPortrait) {
+        if (isUiPortrait) {
+            closeDefaultPlugin()
+        } else {
             Qt.callLater(openDefaultPlugin)
         }
     }
