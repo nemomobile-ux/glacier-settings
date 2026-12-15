@@ -40,6 +40,8 @@ ApplicationWindow{
         }
     }
 
+    // The plugin page on the stack; its item in the main menu is shown as selected
+    property string currentPluginPath: ""
     property bool defaultPluginPending: false
 
     function openDefaultPlugin() {
@@ -49,6 +51,7 @@ ApplicationWindow{
         if (main.isUiPortrait || defaultPluginPending || pageStack.busy || pageStack.depth > 1) {
             return
         }
+        currentPluginPath = "/usr/share/glacier-settings/plugins/about/about.qml"
         defaultPluginPending = true
         // This page is restored automatically, so it must appear without the
         // StackView slide animation (especially visible at application startup).
@@ -61,6 +64,8 @@ ApplicationWindow{
         function onDepthChanged() {
             if (pageStack.depth > 1) {
                 main.defaultPluginPending = false
+            } else {
+                main.currentPluginPath = ""
             }
             Qt.callLater(main.openDefaultPlugin)
         }
@@ -116,7 +121,9 @@ ApplicationWindow{
                             label: modelData.title
                             description: modelData.enabled ? modelData.description : qsTr("disabled")
                             showNext: false
+                            selected: modelData.path === main.currentPluginPath
                             onClicked: {
+                                main.currentPluginPath = modelData.path
                                 main.push(Qt.resolvedUrl("file:/" + modelData.path))
                             }
                         }
@@ -226,6 +233,7 @@ ApplicationWindow{
                                     icon: modelData.icon
                                     description: modelData.enabled ? modelData.description : qsTr("disabled")
                                     onClicked:{
+                                        main.currentPluginPath = modelData.path
                                         console.log("SettingsPage: opening plugin", modelData.title, modelData.path)
                                         pageStack.push(Qt.resolvedUrl("file:/"+modelData.path))
                                         console.log("SettingsPage: push requested", modelData.path)
