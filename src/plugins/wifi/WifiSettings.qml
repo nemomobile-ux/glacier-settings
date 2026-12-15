@@ -79,21 +79,34 @@ Page {
         networkingModel.networkName.text = modelData.name;
         if(modelData.securityType === NetworkService.SecurityNone) {
             modelData.requestConnect();
-            spinner.visible = true;
         }
     }
 
-    Spinner {
-        id: spinner
+    Column {
+        id: connectingIndicator
         anchors.centerIn: parent
-        enabled: true;
-        visible: false;
+        width: parent.width
+        spacing: Theme.itemSpacingLarge
+        visible: modelData.connecting
+
+        Spinner {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Theme.itemHeightLarge
+            height: Theme.itemHeightLarge
+            enabled: connectingIndicator.visible
+        }
+
+        Label {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: qsTr("Connecting") + "..."
+        }
     }
 
     SettingsColumn{
         id: wifiAuthColumn
         spacing: Theme.itemSpacingLarge
-        visible: !spinner.visible
+        visible: !connectingIndicator.visible
 
         Label{
             id: identityLabel
@@ -136,7 +149,6 @@ Page {
                 modelData.identity = identityField.text
                 modelData.autoConnect = autoConnectCheckBox.checked
                 modelData.requestConnect();
-                spinner.visible = true;
             }
             text: qsTr("Connect")
         }
@@ -148,13 +160,11 @@ Page {
             console.log(error)
             failDialog.subLabelText = error;
             failDialog.open();
-            spinner.visible = false;
         }
 
         function onConnectedChanged(connected) {
             if(connected) {
                 main.pageStack.pop();
-                spinner.visible = false;
             }
         }
     }
