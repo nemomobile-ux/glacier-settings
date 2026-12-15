@@ -129,8 +129,26 @@ Page {
         TextField{
             id: passphraseField
             text: modelData.passphrase
-            echoMode: TextInput.Password
+            echoMode: showPassphrase.checked ? TextInput.Normal : TextInput.Password
+            inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
+            rightPadding: showPassphrase.width
             width: parent.width
+
+            NemoIcon{
+                id: showPassphrase
+                property bool checked: false
+
+                anchors.right: parent.right
+                width: parent.height
+                height: parent.height
+                fillMode: Image.PreserveAspectFit
+                source: checked ? "image://theme/eye" : "image://theme/eye-slash"
+
+                MouseArea{
+                    anchors.fill: parent
+                    onClicked: showPassphrase.checked = !showPassphrase.checked
+                }
+            }
         }
 
         RightCheckBox{
