@@ -251,8 +251,10 @@ Page {
                 stepSize: 0.1
                 width: parent.width
 
-                onMoved: {
-                    dpScaleFactor.value = value
+                onPressedChanged: {
+                    if (!pressed) {
+                        dpScaleFactor.value = value
+                    }
                 }
             }
         }
