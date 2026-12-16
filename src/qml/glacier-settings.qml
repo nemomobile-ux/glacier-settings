@@ -91,7 +91,8 @@ ApplicationWindow{
         if (isUiPortrait) {
             closeDefaultPlugin()
         } else {
-            Qt.callLater(openDefaultPlugin)
+            // In the same frame as the new layout, otherwise the root grid is visible for a moment
+            openDefaultPlugin()
         }
     }
 
