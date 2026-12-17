@@ -33,6 +33,7 @@ target_link_libraries(glaciersettings
         Qt6::Core
         Qt6::Gui
         Qt6::Positioning
+        Qt6::Qml
         PkgConfig::SYSSETTINGS)
 
 install(TARGETS glaciersettings
