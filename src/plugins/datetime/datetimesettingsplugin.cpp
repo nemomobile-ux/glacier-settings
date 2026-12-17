@@ -19,15 +19,38 @@
 
 #include "datetimesettingsplugin.h"
 
+#include <QDBusPendingReply>
+#include <QDebug>
+
 DateTimeSettingsPlugin::DateTimeSettingsPlugin(QObject* parent)
     : m_enabled(false)
 {
     if (!m_timed.settings_changed_connect(this, SLOT(onTimedSignal(const Maemo::Timed::WallClock::Info&, bool)))) {
         qWarning("Connection to timed signal failed: '%s'", Maemo::Timed::bus().lastError().message().toStdString().c_str());
     }
+
+    // The signal comes only when the settings change, so ask once whether timed is running
+    QDBusPendingCallWatcher* watcher = new QDBusPendingCallWatcher(m_timed.get_wall_clock_info_async(), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, &DateTimeSettingsPlugin::onWallClockInfoFinished);
+}
+
+void DateTimeSettingsPlugin::onWallClockInfoFinished(QDBusPendingCallWatcher* watcher)
+{
+    QDBusPendingReply<Maemo::Timed::WallClock::Info> reply = *watcher;
+    if (reply.isError()) {
+        qWarning() << "Could not get the time settings:" << reply.error().message();
+    } else {
+        enable();
+    }
+    watcher->deleteLater();
 }
 
 void DateTimeSettingsPlugin::onTimedSignal(const Maemo::Timed::WallClock::Info& info, bool time_changed)
+{
+    enable();
+}
+
+void DateTimeSettingsPlugin::enable()
 {
     if (!m_enabled) {
         m_enabled = true;

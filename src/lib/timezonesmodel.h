@@ -38,6 +38,7 @@ public:
     QHash<int, QByteArray> roleNames() const { return m_hash; }
 
     Q_INVOKABLE void search(const QString& zoneName);
+    Q_INVOKABLE int indexOf(const QString& zoneName) const;
 
 private:
     QHash<int, QByteArray> m_hash;
