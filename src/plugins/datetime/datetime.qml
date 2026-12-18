@@ -149,9 +149,9 @@ Page {
                         timeFormat.value = currentIndex
 
                         if(currentIndex === 0) {
-                            dateTimeSettings.setHourMode(dateTimeSettings.TwentyFourHours)
+                            dateTimeSettings.setHourMode(DateTimeSettings.TwelveHours)
                         } else {
-                            dateTimeSettings.setHourMode(dateTimeSettings.TwelveHours)
+                            dateTimeSettings.setHourMode(DateTimeSettings.TwentyFourHours)
                         }
                     }
                 }

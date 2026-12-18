@@ -19,6 +19,8 @@
 
 #include "timezonesmodel.h"
 
+#include <algorithm>
+
 TimeZonesModel::TimeZonesModel(QObject* parent)
     : QAbstractListModel(parent)
 {
@@ -37,6 +39,10 @@ TimeZonesModel::TimeZonesModel(QObject* parent)
     }
 
     m_allZones = m_tzInfo->systemTimeZones();
+    // The system list is sorted by country code, which is not shown
+    std::sort(m_allZones.begin(), m_allZones.end(), [](const TimeZoneInfo& first, const TimeZoneInfo& second) {
+        return first.name() < second.name();
+    });
     m_zones = m_allZones;
 }
 
@@ -95,4 +101,14 @@ void TimeZonesModel::search(const QString& searchString)
         }
     }
     endResetModel();
+}
+
+int TimeZonesModel::indexOf(const QString& zoneName) const
+{
+    for (int i = 0; i < m_zones.count(); ++i) {
+        if (m_zones.at(i).name() == zoneName) {
+            return i;
+        }
+    }
+    return -1;
 }

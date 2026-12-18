@@ -40,6 +40,8 @@ Page {
 
     DateTimeSettings{
         id: dateTimeSettings
+        // The zone comes from timed after the page is open
+        onTimezoneChanged: timeZonesList.showCurrentZone()
     }
 
     SettingsColumn {
@@ -71,10 +73,18 @@ Page {
         ListView{
             id: timeZonesList
             width: parent.width - Theme.itemSpacingLarge
-            height: parent.height
+            height: parent.height - searchLineItem.height
             clip: true;
+            currentIndex: -1
 
             model: timeZonesModel
+
+            function showCurrentZone() {
+                const index = timeZonesModel.indexOf(dateTimeSettings.timezone)
+                if (index >= 0) {
+                    positionViewAtIndex(index, ListView.Contain)
+                }
+            }
 
             delegate: ListViewItemWithActions {
                 label: name

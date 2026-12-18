@@ -21,6 +21,7 @@
 #define DATETIMESETTINGSPLUGIN_H
 
 #include "glaciersettingsplugin.h"
+#include <QDBusPendingCallWatcher>
 #include <timed-qt6/interface.h>
 
 class DateTimeSettingsPlugin : public GlacierSettingsPlugin {
@@ -40,8 +41,11 @@ public:
 
 private slots:
     void onTimedSignal(const Maemo::Timed::WallClock::Info& info, bool time_changed);
+    void onWallClockInfoFinished(QDBusPendingCallWatcher* watcher);
 
 private:
+    void enable();
+
     Maemo::Timed::Interface m_timed;
     bool m_enabled;
 };
