@@ -137,11 +137,13 @@ Page {
             }
 
             Label {
+                x: Theme.itemHeightLarge / 2
                 text: qsTr("Time format")
 
             }
 
             ButtonRow {
+                x: Theme.itemHeightLarge / 2
                 model: timeFormatModel
                 currentIndex: timeFormat.value
                 onCurrentIndexChanged: {

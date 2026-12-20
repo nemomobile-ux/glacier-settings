@@ -45,6 +45,7 @@ Page {
     SettingsColumn{
         id: form
         Row{
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
 
             Label{
@@ -74,10 +75,12 @@ Page {
         }
 
         Label{
+            x: Theme.itemHeightLarge / 2
             text: qsTr("Network info")
         }
 
         Row{
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label {
                 id:ipAddressLabel
@@ -92,6 +95,7 @@ Page {
         }
 
         Row{
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label {
                 id:ipNetmaskLabel
@@ -106,6 +110,7 @@ Page {
         }
 
         Row{
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label {
                 id:ipGatewayLabel

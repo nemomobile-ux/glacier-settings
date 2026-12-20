@@ -39,6 +39,7 @@ Page {
         id: form
 
         Row {
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
 
             Label {
@@ -63,6 +64,7 @@ Page {
         }
 
         Row {
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label { text: qsTr("IP address") }
             TextField {
@@ -72,6 +74,7 @@ Page {
         }
 
         Row {
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label { text: qsTr("Net mask") }
             TextField {
@@ -81,6 +84,7 @@ Page {
         }
 
         Row {
+            x: Theme.itemHeightLarge / 2
             spacing: Theme.itemSpacingLarge
             Label { text: qsTr("Gateway") }
             TextField {
