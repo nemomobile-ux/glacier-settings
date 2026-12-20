@@ -167,6 +167,7 @@ Page {
 
             Label{
                 width: parent.width
+                visible: aboutSettings.softwareVersionId !== ""
                 text: qsTr("Software version ID")
                 font.pixelSize: Theme.fontSizeSmall
                 font.bold: true
@@ -174,11 +175,13 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.softwareVersionId !== "" ? aboutSettings.softwareVersionId : qsTr("n/a")
+                visible: aboutSettings.softwareVersionId !== ""
+                text: aboutSettings.softwareVersionId
             }
 
             Label{
                 width: parent.width
+                visible: aboutSettings.adaptationVersion !== ""
                 text: qsTr("Adaptation version")
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
@@ -187,11 +190,13 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.adaptationVersion != "" ? aboutSettings.adaptationVersion : qsTr("n/a")
+                visible: aboutSettings.adaptationVersion !== ""
+                text: aboutSettings.adaptationVersion
             }
 
             Label{
                 width: parent.width
+                visible: aboutSettings.serial !== ""
                 text: qsTr("Serial number")
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
@@ -200,11 +205,13 @@ Page {
 
             Label{
                 width: parent.width
-                text: aboutSettings.serial != "" ? aboutSettings.serial : qsTr("n/a")
+                visible: aboutSettings.serial !== ""
+                text: aboutSettings.serial
             }
 
             Label{
                 width: parent.width
+                visible: deviceInfo.imeiNumbers !== undefined && deviceInfo.imeiNumbers.length > 0
                 text: qsTr("IMEI")
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
@@ -213,17 +220,19 @@ Page {
 
             Label{
                 width: parent.width
-                text: (deviceInfo.imeiNumbers !== undefined && deviceInfo.imeiNumbers[0] !== undefined) ? deviceInfo.imeiNumbers[0] : qsTr("n/a")
+                visible: deviceInfo.imeiNumbers !== undefined && deviceInfo.imeiNumbers.length > 0
+                text: visible ? deviceInfo.imeiNumbers[0] : ""
             }
 
             Label{
                 width: parent.width
                 visible: deviceInfo.imeiNumbers !== undefined && deviceInfo.imeiNumbers[1] !== undefined
-                text: visible ? deviceInfo.imeiNumbers[1] : qsTr("n/a")
+                text: visible ? deviceInfo.imeiNumbers[1] : ""
             }
 
             Label{
                 width: parent.width
+                visible: deviceInfo.wlanMacAddress !== undefined && deviceInfo.wlanMacAddress !== ""
                 text: qsTr("Wlan MAC")
                 wrapMode: Text.WordWrap
                 font.pixelSize: Theme.fontSizeSmall
@@ -232,7 +241,8 @@ Page {
 
             Label{
                 width: parent.width
-                text: ((deviceInfo.wlanMacAddress != undefined) && (deviceInfo.wlanMacAddress !== "")) ? deviceInfo.wlanMacAddress : qsTr("n/a")
+                visible: deviceInfo.wlanMacAddress !== undefined && deviceInfo.wlanMacAddress !== ""
+                text: visible ? deviceInfo.wlanMacAddress : ""
             }
         }
     }
