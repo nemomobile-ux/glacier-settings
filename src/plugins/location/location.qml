@@ -131,7 +131,7 @@ Page {
                 height: width
                 color: "transparent"
                 clip: true
-                visible: locationSettings.gpsEnabled
+                visible: locationSettings.gpsEnabled && satelliteModel.isValid
 
                 Row {
                     property int rows: 13

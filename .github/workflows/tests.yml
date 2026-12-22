@@ -13,6 +13,7 @@ jobs:
       # tst_qml: qmltestrunner, the QtTest QML module and the QML modules that the tested pages import
       extra-packages: cmake(Qt6Test) qt6-declarative-tools qt6-declarative-imports qtquickcontrols-nemo
         nemo-qml-plugin-configuration-qt6 nemo-qml-plugin-systemsettings libconnman-qt-declarative
+        cmake(Qt6QuickTest) qt6-positioning-imports
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON
         cmake --build build
