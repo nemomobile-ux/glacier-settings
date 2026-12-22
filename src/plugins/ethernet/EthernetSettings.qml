@@ -18,6 +18,7 @@
  */
 
 import QtQuick
+import QtQuick.Layouts
 
 import Nemo
 import Nemo.Controls
@@ -37,10 +38,14 @@ Page {
 
     SettingsColumn {
         id: form
+        spacing: Theme.itemSpacingLarge
 
-        Row {
+        GridLayout {
             x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
+            width: parent.width - x
+            columns: 2
+            columnSpacing: Theme.itemSpacingLarge
+            rowSpacing: Theme.itemSpacingSmall
 
             Label {
                 text: qsTr("Method")
@@ -61,33 +66,24 @@ Page {
                     }
                 }
             }
-        }
 
-        Row {
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label { text: qsTr("IP address") }
             TextField {
+                Layout.fillWidth: true
                 text: modelData ? modelData.ipv4["Address"] : ""
                 readOnly: methodButtonRow.currentIndex !== 1
             }
-        }
 
-        Row {
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label { text: qsTr("Net mask") }
             TextField {
+                Layout.fillWidth: true
                 text: modelData ? modelData.ipv4["Netmask"] : ""
                 readOnly: methodButtonRow.currentIndex !== 1
             }
-        }
 
-        Row {
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label { text: qsTr("Gateway") }
             TextField {
+                Layout.fillWidth: true
                 text: modelData ? modelData.ipv4["Gateway"] : ""
                 readOnly: methodButtonRow.currentIndex !== 1
             }

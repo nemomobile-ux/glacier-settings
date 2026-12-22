@@ -18,6 +18,7 @@
  */
 import QtQuick 2.6
 import QtQuick.Window 2.1
+import QtQuick.Layouts
 
 import Nemo
 import Nemo.Controls
@@ -44,9 +45,13 @@ Page {
 
     SettingsColumn{
         id: form
-        Row{
+        spacing: Theme.itemSpacingLarge
+        GridLayout{
             x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
+            width: parent.width - x
+            columns: 2
+            columnSpacing: Theme.itemSpacingLarge
+            rowSpacing: Theme.itemSpacingSmall
 
             Label{
                 text: qsTr("Method")
@@ -72,16 +77,14 @@ Page {
                     }
                 }
             }
-        }
 
-        Label{
-            x: Theme.itemHeightLarge / 2
-            text: qsTr("Network info")
-        }
+            Label{
+                text: qsTr("Network info")
+                font.bold: true
+                Layout.columnSpan: 2
+                Layout.topMargin: Theme.itemSpacingMedium
+            }
 
-        Row{
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label {
                 id:ipAddressLabel
                 text: qsTr("IP address")
@@ -89,14 +92,11 @@ Page {
 
             TextField{
                 id: ipAddressInput
+                Layout.fillWidth: true
                 text: modelData.ipv4["Address"]
                 readOnly: (methodButtonRow.currentIndex !== 1)
             }
-        }
 
-        Row{
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label {
                 id:ipNetmaskLabel
                 text: qsTr("Net mask")
@@ -104,14 +104,11 @@ Page {
 
             TextField{
                 id: ipNetmaskInput
+                Layout.fillWidth: true
                 text: modelData.ipv4["Netmask"]
                 readOnly: (methodButtonRow.currentIndex !== 1)
             }
-        }
 
-        Row{
-            x: Theme.itemHeightLarge / 2
-            spacing: Theme.itemSpacingLarge
             Label {
                 id:ipGatewayLabel
                 text: qsTr("Gateway")
@@ -119,6 +116,7 @@ Page {
 
             TextField{
                 id: ipGatewayInput
+                Layout.fillWidth: true
                 text: modelData.ipv4["Gateway"]
                 readOnly: (methodButtonRow.currentIndex !== 1)
             }
