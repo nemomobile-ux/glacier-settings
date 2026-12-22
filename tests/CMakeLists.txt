@@ -1,5 +1,6 @@
 find_package(Qt6 COMPONENTS Test REQUIRED)
 
+add_subdirectory(ut_locationsettingsplugin)
 add_subdirectory(ut_timezonesmodel)
 
 # QML tests of the settings pages: the Glacier.Controls.Settings components of this tree come first in the import path.
@@ -10,3 +11,4 @@ file(COPY ${CMAKE_SOURCE_DIR}/src/qml/components/
 add_test(NAME tst_qml
     COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports -input ${CMAKE_CURRENT_SOURCE_DIR}/qml)
 set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
+add_subdirectory(ut_locationpage)

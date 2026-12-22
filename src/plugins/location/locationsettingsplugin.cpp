@@ -19,7 +19,7 @@
 
 #include "locationsettingsplugin.h"
 
-#include <QtPositioning/QGeoSatelliteInfoSource>
+#include <QFile>
 
 LocationSettingsPlugin::LocationSettingsPlugin(QObject* parent)
 {
@@ -27,5 +27,5 @@ LocationSettingsPlugin::LocationSettingsPlugin(QObject* parent)
 
 bool LocationSettingsPlugin::enabled()
 {
-    return QGeoSatelliteInfoSource::availableSources().count() > 0;
+    return QFile::exists(QStringLiteral("/var/lib/location/location.conf"));
 }
