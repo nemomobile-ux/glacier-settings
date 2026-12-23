@@ -3,6 +3,7 @@ SET(HEADERS aboutsettingsplugin.h)
 
 SET(PLUGINS_FILES
     about.qml
+    AboutBluetoothAddress.qml
     about.svg
     bluecreature.svg
     icon-glacier-icon.png

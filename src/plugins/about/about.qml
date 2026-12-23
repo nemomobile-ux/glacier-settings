@@ -244,6 +244,13 @@ Page {
                 visible: deviceInfo.wlanMacAddress !== undefined && deviceInfo.wlanMacAddress !== ""
                 text: visible ? deviceInfo.wlanMacAddress : ""
             }
+
+            // A separate file: without org.kde.bluezqt only this row is missing, not the page
+            Loader {
+                width: parent.width
+                visible: status === Loader.Ready && item.address !== ""
+                source: "AboutBluetoothAddress.qml"
+            }
         }
     }
 }

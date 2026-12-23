@@ -11,4 +11,9 @@ file(COPY ${CMAKE_SOURCE_DIR}/src/qml/components/
 add_test(NAME tst_qml
     COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports -input ${CMAKE_CURRENT_SOURCE_DIR}/qml)
 set_tests_properties(tst_qml PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
+# The About page with a fake BluezQt.Manager that has an adapter
+add_test(NAME tst_qml_bluetooth
+    COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports -import ${CMAKE_CURRENT_SOURCE_DIR}/fake-bluezqt
+        -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-bluetooth)
+set_tests_properties(tst_qml_bluetooth PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
 add_subdirectory(ut_locationpage)
