@@ -1,0 +1,7 @@
+module org.nemomobile.devicelock
+singleton DeviceLockBackend 1.0 DeviceLockBackend.qml
+Authenticator 1.0 Authenticator.qml
+AuthenticationInput 1.0 AuthenticationInput.qml
+Authorization 1.0 Authorization.qml
+DeviceLockSettings 1.0 DeviceLockSettings.qml
+SecurityCodeSettings 1.0 SecurityCodeSettings.qml
