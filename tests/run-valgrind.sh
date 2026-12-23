@@ -9,7 +9,9 @@ export QT_ENABLE_REGEXP_JIT=0
 for test in "$BUILD_DIR"/tests/ut_*/ut_*; do
     [ -x "$test" ] && [ -f "$test" ] || continue
     name=$(basename "$test")
-    if QT_QPA_PLATFORM=offscreen valgrind -q --error-exitcode=99 \
+    # The import folder and the style that ctest gives the QML tests
+    if QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=Nemo QML_IMPORT_PATH="$BUILD_DIR/tests/imports" \
+        valgrind -q --error-exitcode=99 \
         --leak-check=no --suppressions="$TESTS/valgrind.supp" \
         "$test" > "$BUILD_DIR/$name.valgrind.log" 2>&1; then
         echo "PASS  $name"
