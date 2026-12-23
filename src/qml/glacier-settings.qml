@@ -127,7 +127,7 @@ ApplicationWindow{
 
                     Repeater {
                         model: items
-                        delegate: ListViewItemWithActions {
+                        delegate: SettingsMenuItem {
                             width: mainMenuColumn.width
                             icon: modelData.icon
                             iconVisible: modelData.icon !== ""
@@ -240,7 +240,7 @@ ApplicationWindow{
                                             Theme.itemHeightMedium*Math.ceil(items.length/2)
                                 model: items
 
-                                delegate: ListViewItemWithActions {
+                                delegate: SettingsMenuItem {
                                     width: isUiPortrait ? parent.width : parent.width/2
                                     label: modelData.title
                                     icon: modelData.icon

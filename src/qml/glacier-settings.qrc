@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>glacier-settings.qml</file>
+        <file>SettingsMenuItem.qml</file>
     </qresource>
 </RCC>
