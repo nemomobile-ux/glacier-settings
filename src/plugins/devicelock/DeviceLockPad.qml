@@ -17,6 +17,7 @@
  * Boston, MA 02110-1301, USA.
  */
 import QtQuick 2.6
+import QtQuick.Controls
 import Nemo
 import Nemo.Controls
 
@@ -32,9 +33,8 @@ Page {
     id: deviceLockPadPage
 
     property AuthenticationInput authenticationInput
-    property SecurityCodeSettings securityCodeSettings
-    property bool changeCode: false
-    property bool confirmed: false
+    property int startFeedback: -1
+    property bool ended: false
 
     headerTools: HeaderToolsLayout {
         id: toolsLayout
@@ -43,7 +43,14 @@ Page {
     }
 
     Component.onCompleted: {
-        authenticationInput.authorize()
+        displayFeedback(startFeedback, {})
+    }
+
+    Component.onDestruction: {
+        if (!ended) {
+            ended = true
+            authenticationInput.cancel()
+        }
     }
 
     SettingsColumn {
@@ -100,12 +107,7 @@ Page {
                                 lockCodeField.insert(lockCodeField.cursorPosition, numLabel.text)
                             } else {
                                 if (numLabel.text === "OK" && numLabel.color != Theme.fillDarkColor) {
-                                    if(!deviceLockPadPage.confirmed) {
-                                        authenticationInput.enterSecurityCode(lockCodeField.text)
-                                    } else {
-                                        securityCodeSettings.change(lockCodeField.text)
-                                    }
-
+                                    authenticationInput.enterSecurityCode(lockCodeField.text)
                                 } else if (numLabel.text === "<"){
                                     lockCodeField.text = lockCodeField.text.slice(0, -1)
                                 }
@@ -128,22 +130,10 @@ Page {
         function onFeedback(feedback, data) { displayFeedback(feedback, data) }
         function onError(error) { displayError(error) }
         function onAuthenticationEnded(confirmed) {
-            if(confirmed) {
-                deviceLockPadPage.confirmed = confirmed
-                if(changeCode) {
-                    lockCodeField.text = "";
-                    toolsLayout.title = qsTr("Enter new security code")
-                } else {
-                    main.pageStack.pop()
-                }
+            if (!deviceLockPadPage.ended) {
+                deviceLockPadPage.ended = true
+                deviceLockPadPage.StackView.view.pop()
             }
-        }
-    }
-
-    Connections {
-        target: securityCodeSettings
-        function onChangingChanged() {
-            main.pageStack.pop();
         }
     }
 

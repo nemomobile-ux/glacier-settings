@@ -17,6 +17,7 @@
  * Boston, MA 02110-1301, USA.
  */
 import QtQuick 2.6
+import QtQuick.Controls
 import Nemo
 import Nemo.Controls
 import org.nemomobile.systemsettings 1.0
@@ -28,7 +29,6 @@ Page {
     id: deviceLockPage
 
     property string token;
-    property bool requestCodeChange: false
 
     property int changeAutomaticLockingTo: -2
 
@@ -40,7 +40,7 @@ Page {
     Authenticator{
         id: authenticator
 
-        onAuthenticated: {
+        onAuthenticated: function(authenticationToken) {
             deviceLockPage.token = authenticationToken
 
             if(deviceLockPage.changeAutomaticLockingTo > -2) {
@@ -55,7 +55,7 @@ Page {
 
         authorization {
             onChallengeExpired: {
-                deviceLockSettings.authorization.requestChallenge()
+                lockSettings.authorization.requestChallenge()
             }
         }
 
@@ -75,7 +75,7 @@ Page {
     SecurityCodeSettings{
         id: secCodeSettings
 
-        onChanged: {
+        onChanged: function(authenticationToken) {
             deviceLockPage.token = authenticationToken
         }
     }
@@ -86,11 +86,9 @@ Page {
         active: true
         registered: true
 
-        onAuthenticationStarted: {
-            authInput.feedback(feedback, data)
-            main.pageStack.push(Qt.resolvedUrl("DeviceLockPad.qml"), {authenticationInput: authInput,
-                               securityCodeSettings: secCodeSettings,
-                               changeCode: requestCodeChange})
+        onAuthenticationStarted: function(feedback, data) {
+            deviceLockPage.StackView.view.push(Qt.resolvedUrl("DeviceLockPad.qml"), {authenticationInput: authInput,
+                                              startFeedback: feedback})
         }
 
         onAuthenticationUnavailable: {
@@ -134,21 +132,14 @@ Page {
         }
     }
 
-    Label{
-        id: noAuthLabel
-        text: qsTr("Lock is not available")
-        anchors.centerIn: parent
-        visible: authenticator.availableMethods == Authenticator.NoAuthentication
-    }
-
     SettingsColumn{
         id: lockColumn
         spacing: Theme.itemSpacingLarge
-        visible: authenticator.availableMethods != Authenticator.NoAuthentication
 
         GlacierRoller {
             id: autoLockRoller
             width: parent.width
+            visible: secCodeSettings.set
 
             clip: true
             model: autoLockModel
@@ -189,6 +180,7 @@ Page {
         RightCheckBox {
             id: showNotifyCheckBox
             label: qsTr("Show notifications when device locked")
+            visible: secCodeSettings.set
             checked: lockSettings.showNotifications
             onClicked:{
                 lockSettings.showNotifications = showNotifyCheckBox.checked
@@ -197,12 +189,13 @@ Page {
 
         Button{
             id: changeCode
-            text: qsTr("Change security code")
+            text: secCodeSettings.set ? qsTr("Change security code") : qsTr("Set security code")
             width: parent.width
+            // Change() fails without the challenge code, which comes a moment after the page opens
+            enabled: lockSettings.authorization.status === Authorization.ChallengeIssued
 
             onClicked: {
-                deviceLockPage.requestCodeChange = true
-                doAuth();
+                secCodeSettings.change(lockSettings.authorization.challengeCode)
             }
         }
     }
