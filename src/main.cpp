@@ -31,6 +31,7 @@
 
 #include "satellitemodel.h"
 #include "settingsmodel.h"
+#include "settingsservice.h"
 #include "themesmodel.h"
 #include "timezonesmodel.h"
 
@@ -49,5 +50,6 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
     QQuickWindow* window = GlacierApp::showWindow();
     window->setTitle(QObject::tr("Settings"));
     window->setIcon(QIcon("/usr/share/glacier-settings/glacier-settings.png"));
+    new SettingsService(window);
     return app->exec();
 }

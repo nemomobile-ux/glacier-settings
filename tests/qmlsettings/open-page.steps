@@ -1,0 +1,7 @@
+# The -p window stays hidden until openSettingsPage("display", "") of the test
+waitfor main.visible 120000
+# Without installed plugins (CI) only the window shows
+expect !settingsModel.pluginAvailable("display") || main.currentPluginPath === settingsModel.pluginQmlPath("display")
+expect !settingsModel.pluginAvailable("display") || pageStack.depth > 1
+wait 1000
+shot open-page
