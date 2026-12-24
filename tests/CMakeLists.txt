@@ -2,6 +2,7 @@ find_package(Qt6 COMPONENTS Test REQUIRED)
 
 add_subdirectory(ut_locationsettingsplugin)
 add_subdirectory(ut_timezonesmodel)
+add_subdirectory(prestart)
 
 # QML tests of the settings pages: the Glacier.Controls.Settings components of this tree come first in the import path.
 find_program(QMLTESTRUNNER qmltestrunner PATHS ${QT6_INSTALL_PREFIX}/${QT6_INSTALL_BINS} /usr/lib64/qt6/bin
