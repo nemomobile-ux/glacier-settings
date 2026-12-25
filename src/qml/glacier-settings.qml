@@ -94,7 +94,7 @@ ApplicationWindow{
             return
         }
         currentPluginPath = settingsModel.pluginQmlPath(plugin)
-        main.switchPage(Qt.resolvedUrl("file:/" + currentPluginPath))
+        main.switchPage(Qt.resolvedUrl("file://" + currentPluginPath))
     }
 
     onIsUiPortraitChanged: {
@@ -147,7 +147,7 @@ ApplicationWindow{
                             selected: modelData.path === main.currentPluginPath
                             onClicked: {
                                 main.currentPluginPath = modelData.path
-                                main.switchPage(Qt.resolvedUrl("file:/" + modelData.path))
+                                main.switchPage(Qt.resolvedUrl("file://" + modelData.path))
                             }
                         }
                     }
@@ -258,7 +258,7 @@ ApplicationWindow{
                                     onClicked:{
                                         main.currentPluginPath = modelData.path
                                         console.log("SettingsPage: opening plugin", modelData.title, modelData.path)
-                                        pageStack.push(Qt.resolvedUrl("file:/"+modelData.path))
+                                        pageStack.push(Qt.resolvedUrl("file://" + modelData.path))
                                         console.log("SettingsPage: push requested", modelData.path)
                                     }
                                 }
