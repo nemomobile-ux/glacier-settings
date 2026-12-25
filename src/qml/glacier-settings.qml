@@ -87,6 +87,16 @@ ApplicationWindow{
         }
     }
 
+    // From org.nemomobile.qmlsettings; extended is not used
+    function openSettingsPage(plugin, extended) {
+        if (!settingsModel.pluginAvailable(plugin)) {
+            console.warn("Unknown settings plugin", plugin)
+            return
+        }
+        currentPluginPath = settingsModel.pluginQmlPath(plugin)
+        main.push(Qt.resolvedUrl("file:/" + currentPluginPath))
+    }
+
     onIsUiPortraitChanged: {
         if (isUiPortrait) {
             closeDefaultPlugin()
