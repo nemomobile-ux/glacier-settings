@@ -79,6 +79,7 @@ TestCase {
         openPage("")
         let page = window.pageStack.currentItem
         compare(findVisibleText(page, "Lock is not available"), null, "the page hides its settings without a code")
+        verify(findVisibleText(page, "Set security code").primary)
         click("Set security code")
         waitForTitle("Enter new security code")
         compare(DeviceLockBackend.calls[0], "change")

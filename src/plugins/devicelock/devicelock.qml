@@ -192,6 +192,7 @@ Page {
             id: changeCode
             text: secCodeSettings.set ? qsTr("Change security code") : qsTr("Set security code")
             width: parent.width
+            primary: true
             // Change() fails without the challenge code, which comes a moment after the page opens
             enabled: lockSettings.authorization.status === Authorization.ChallengeIssued
 

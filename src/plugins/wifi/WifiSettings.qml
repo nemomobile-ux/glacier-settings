@@ -162,6 +162,7 @@ Page {
             id: connectButton
             height: Theme.itemHeightSmall
             width: parent.width
+            primary: true
 
             onClicked: {
                 modelData.passphrase = passphraseField.text;
