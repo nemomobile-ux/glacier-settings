@@ -47,7 +47,7 @@ Page {
         delegate: ListViewItemWithActions {
             id: item
             label: fileName
-            description: (selectedFile == fileName) ? qsTr("selected") : ""
+            description: (selectedFile === filePath || selectedFile === fileName) ? qsTr("selected") : ""
             showNext: false
 //            icon: iconSource
             iconVisible: false
@@ -56,7 +56,7 @@ Page {
             height: Theme.itemHeightLarge
 
             onClicked: {
-                selectedFile = fileUrl
+                selectRingTonePage.selectFile(filePath)
             }
 
             actions:[

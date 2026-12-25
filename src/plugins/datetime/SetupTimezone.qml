@@ -93,6 +93,7 @@ Page {
                 selected: dateTimeSettings.timezone == name
                 onClicked: {
                     dateTimeSettings.timezone = name
+                    main.pageStack.pop()
                 }
             }
         }

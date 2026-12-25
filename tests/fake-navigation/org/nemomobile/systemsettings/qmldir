@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.0-or-later
+module org.nemomobile.systemsettings
+DateTimeSettings 1.0 DateTimeSettings.qml
+ProfileControl 1.0 ProfileControl.qml
