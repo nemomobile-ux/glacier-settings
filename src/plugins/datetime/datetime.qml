@@ -74,9 +74,9 @@ Page {
             spacing: Theme.itemSpacingLarge
 
 
-            RightCheckBox{
+            CheckDelegate {
                 id: automaticTimeUpdateCheckbox
-                label: qsTr("Automatic time update")
+                text: qsTr("Automatic time update")
                 checked: dateTimeSettings.automaticTimeUpdate
                 width: parent.width
                 onClicked:{
@@ -113,9 +113,9 @@ Page {
             }
 
 
-            RightCheckBox{
+            CheckDelegate {
                 id: automaticTimezoneUpdateCheckbox
-                label: qsTr("Automatic time zone update")
+                text: qsTr("Automatic time zone update")
                 width: parent.width
                 checked: dateTimeSettings.automaticTimezoneUpdate
                 onClicked:{

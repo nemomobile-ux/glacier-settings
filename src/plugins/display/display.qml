@@ -118,9 +118,10 @@ Page {
                 text: qsTr("Brightness");
             }
 
-            RightCheckBox{
+            CheckDelegate {
                 id: autoBrightnessCheck
-                label: qsTr("Auto brightness");
+                width: parent.width
+                text: qsTr("Auto brightness");
                 checked: displaySettings.autoBrightnessEnabled
                 onClicked: displaySettings.autoBrightnessEnabled = checked
             }

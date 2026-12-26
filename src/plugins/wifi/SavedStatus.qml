@@ -41,14 +41,11 @@ Page {
         id: actionColumn
 
 
-        RightCheckBox {
+        CheckDelegate {
             id: columnCheckBox
-            label: qsTr("Auto connect")
+            width: parent.width
+            text: qsTr("Auto connect")
             checked: modelData.autoConnect
-            anchors{
-                right: parent.right
-                verticalCenter: nameLabel.verticalCenter
-            }
 
             onClicked: {
                 modelData.autoConnect = !modelData.autoConnect;
