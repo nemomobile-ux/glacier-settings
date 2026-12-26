@@ -62,7 +62,7 @@ Page {
                 id: locationEnable
                 label: qsTr("Enable location")
                 checked: locationSettings.locationEnabled
-                onCheckedChanged: {
+                onClicked: {
                     locationSettings.locationEnabled = locationEnable.checked
                 }
             }
@@ -72,7 +72,7 @@ Page {
                 label: qsTr("Enable sattelites location")
                 checked: locationSettings.gpsEnabled
                 visible: locationSettings.gpsAvailable
-                onCheckedChanged: {
+                onClicked: {
                     locationSettings.gpsEnabled = gpsEnabled.checked
                 }
             }
@@ -82,7 +82,7 @@ Page {
                 label: qsTr("Use sattelites location in flight mode")
                 checked: locationSettings.gpsFlightMode
                 visible: locationSettings.gpsAvailable
-                onCheckedChanged: {
+                onClicked: {
                     locationSettings.gpsFlightMode = gpsFlightModeEnabled.checked
                 }
             }
@@ -92,7 +92,7 @@ Page {
                 label: qsTr("Enable online location services")
                 checked: locationSettings.hereState == LocationSettings.OnlineAGpsEnabled || locationSettings.mlsEnabled || locationSettings.yandexOnlineState == LocationSettings.OnlineAGpsEnabled
                 visible: locationSettings.hereAvailable || locationSettings.mlsAvailable || locationSettings.yandexAvailable
-                onCheckedChanged: {
+                onClicked: {
                     if(onlineServicesEnabled.checked) {
                         locationSettings.hereState = LocationSettings.OnlineAGpsEnabled
                         locationSettings.yandexOnlineState = LocationSettings.OnlineAGpsEnabled
