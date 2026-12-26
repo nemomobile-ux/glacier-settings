@@ -24,3 +24,8 @@ add_test(NAME tst_qml_devicelock
         -import ${CMAKE_CURRENT_SOURCE_DIR}/fake-devicelock -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-devicelock)
 set_tests_properties(tst_qml_devicelock PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
 add_subdirectory(qmlsettings)
+# The main window and the selection pages with fake plugins, a fake time zone and a fake profile
+add_test(NAME tst_qml_navigation
+    COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports
+        -import ${CMAKE_CURRENT_SOURCE_DIR}/fake-navigation -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-navigation)
+set_tests_properties(tst_qml_navigation PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")

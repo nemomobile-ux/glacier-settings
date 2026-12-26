@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: LGPL-2.0-or-later
+module org.nemomobile.glacier.settings.vpn
+VpnFileHelper 1.0 VpnFileHelper.qml

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.0-or-later
+module org.nemomobile.glacier.settings
+SettingsModel 1.0 SettingsModel.qml
+TimeZonesModel 1.0 TimeZonesModel.qml

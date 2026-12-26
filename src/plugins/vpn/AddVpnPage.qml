@@ -53,7 +53,7 @@ Page {
             iconVisible: false
             showNext: true
             onClicked: {
-                main.pageStack.push(Qt.resolvedUrl("VpnEditor.qml"), { connectionPath: "" })
+                main.pageStack.replace(Qt.resolvedUrl("VpnEditor.qml"), { connectionPath: "" })
             }
         }
 
