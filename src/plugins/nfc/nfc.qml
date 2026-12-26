@@ -51,10 +51,11 @@ Page {
         visible: nfcSettings.available
 
 
-        RightCheckBox {
+        CheckDelegate {
             id: nfcCheckBox
+            width: parent.width
             checked: nfcSettings.enabled
-            label: qsTr("Enable NFC")
+            text: qsTr("Enable NFC")
 
             onClicked: {
                 nfcSettings.enabled = nfcCheckBox.checked

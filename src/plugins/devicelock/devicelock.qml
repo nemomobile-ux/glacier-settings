@@ -177,9 +177,10 @@ Page {
             }
         }
 
-        RightCheckBox {
+        CheckDelegate {
             id: showNotifyCheckBox
-            label: qsTr("Show notifications when device locked")
+            width: parent.width
+            text: qsTr("Show notifications when device locked")
             visible: secCodeSettings.set
             checked: lockSettings.showNotifications
             onClicked:{

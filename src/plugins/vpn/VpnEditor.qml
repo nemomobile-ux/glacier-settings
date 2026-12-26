@@ -176,9 +176,10 @@ Page {
                 }
             }
 
-            RightCheckBox {
+            CheckDelegate {
                 id: autoConnectCheck
-                label: qsTr("Auto connect")
+                width: parent.width
+                text: qsTr("Auto connect")
                 checked: connection ? connection.autoConnect : false
             }
 
@@ -269,9 +270,10 @@ Page {
                         text: connection && connection.providerProperties["OpenVPN.Key"] ? connection.providerProperties["OpenVPN.Key"] : ""
                     }
 
-                    RightCheckBox {
+                    CheckDelegate {
                         id: authUserPassCheck
-                        label: qsTr("Use username/password")
+                        width: parent.width
+                        text: qsTr("Use username/password")
                         checked: connection && connection.providerProperties["AuthUserPass"] ? true : false
                     }
                 }

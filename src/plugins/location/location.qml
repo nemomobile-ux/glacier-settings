@@ -58,18 +58,20 @@ Page {
             id: gpsColumn
             spacing: Theme.itemSpacingLarge
 
-            RightCheckBox{
+            CheckDelegate {
                 id: locationEnable
-                label: qsTr("Enable location")
+                width: parent.width
+                text: qsTr("Enable location")
                 checked: locationSettings.locationEnabled
                 onClicked: {
                     locationSettings.locationEnabled = locationEnable.checked
                 }
             }
 
-            RightCheckBox{
+            CheckDelegate {
                 id: gpsEnabled
-                label: qsTr("Enable sattelites location")
+                width: parent.width
+                text: qsTr("Enable sattelites location")
                 checked: locationSettings.gpsEnabled
                 visible: locationSettings.gpsAvailable
                 onClicked: {
@@ -77,9 +79,10 @@ Page {
                 }
             }
 
-            RightCheckBox{
+            CheckDelegate {
                 id: gpsFlightModeEnabled
-                label: qsTr("Use sattelites location in flight mode")
+                width: parent.width
+                text: qsTr("Use sattelites location in flight mode")
                 checked: locationSettings.gpsFlightMode
                 visible: locationSettings.gpsAvailable
                 onClicked: {
@@ -87,9 +90,10 @@ Page {
                 }
             }
 
-            RightCheckBox{
+            CheckDelegate {
                 id: onlineServicesEnabled
-                label: qsTr("Enable online location services")
+                width: parent.width
+                text: qsTr("Enable online location services")
                 checked: locationSettings.hereState == LocationSettings.OnlineAGpsEnabled || locationSettings.mlsEnabled || locationSettings.yandexOnlineState == LocationSettings.OnlineAGpsEnabled
                 visible: locationSettings.hereAvailable || locationSettings.mlsAvailable || locationSettings.yandexAvailable
                 onClicked: {

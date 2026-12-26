@@ -6,7 +6,7 @@ import Nemo.Controls
 
 import Glacier.Controls.Settings 1.0
 
-// The text of a Label + ButtonRow setting starts where the text of a RightCheckBox row starts.
+// The text of a Label + ButtonRow setting starts where the text of a CheckDelegate row starts.
 TestCase {
     id: testCase
     name: "RowIndent"
@@ -29,8 +29,9 @@ TestCase {
         id: referenceComponent
         Page {
             SettingsColumn {
-                RightCheckBox {
-                    label: "Reference"
+                CheckDelegate {
+                    width: parent.width
+                    text: "Reference"
                 }
             }
         }
@@ -50,7 +51,7 @@ TestCase {
     }
 
     function findLabel(page, text) {
-        var label = findItem(page, function(item) { return item.text === text })
+        var label = findItem(page, function(item) { return item.text === text && item.lineCount !== undefined })
         verify(label !== null, "no label " + text)
         return label
     }

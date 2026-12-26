@@ -120,9 +120,10 @@ Page {
             }
         }
 
-        RightCheckBox {
+        CheckDelegate {
             id: contextConnectionActiveCheckbox
-            label: qsTr("Connect to internet")
+            width: parent.width
+            text: qsTr("Connect to internet")
             checked: contextConnection.active
             onClicked: {
                 contextConnection.active = !contextConnection.active
@@ -130,12 +131,12 @@ Page {
 
         }
 
-        RightCheckBox {
+        CheckDelegate {
             id: roamingCheckBox
             width: parent.width
 
             checked: cellularNetworkTechnology.roamingAllowed
-            label: qsTr("Enable data roaming")
+            text: qsTr("Enable data roaming")
 
             onClicked: {
                 cellularNetworkTechnology.roamingAllowed = !cellularNetworkTechnology.roamingAllowed

@@ -53,9 +53,9 @@ Page {
         id: actionColumn
         anchors.fill: parent
 
-        RightCheckBox {
+        CheckDelegate {
             id: ethernetEnable
-            label: qsTr("Enable Ethernet")
+            text: qsTr("Enable Ethernet")
             checked: ethernetModel.powered
             width: parent.width
 

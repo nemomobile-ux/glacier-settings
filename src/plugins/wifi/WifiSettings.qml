@@ -151,9 +151,10 @@ Page {
             }
         }
 
-        RightCheckBox{
+        CheckDelegate {
             id: autoConnectCheckBox
-            label: qsTr("Connect automatically")
+            width: parent.width
+            text: qsTr("Connect automatically")
             checked: true
         }
 

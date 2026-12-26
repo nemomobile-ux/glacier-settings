@@ -47,20 +47,22 @@ Page {
         spacing: Theme.itemSpacingLarge
         visible: keypadSettings.populated
 
-        RightCheckBox {
+        CheckDelegate {
             id: backlightCheckBox
+            width: parent.width
             checked: keypadSettings.backlightEnabled
-            label: qsTr("Keypad backlight")
+            text: qsTr("Keypad backlight")
 
             onClicked: {
                 keypadSettings.backlightEnabled = backlightCheckBox.checked
             }
         }
 
-        RightCheckBox {
+        CheckDelegate {
             id: autoBrightnessCheckBox
+            width: parent.width
             checked: keypadSettings.backlightAutoBrightnessEnabled
-            label: qsTr("Automatic backlight brightness")
+            text: qsTr("Automatic backlight brightness")
 
             onClicked: {
                 keypadSettings.backlightAutoBrightnessEnabled = autoBrightnessCheckBox.checked

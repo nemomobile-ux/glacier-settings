@@ -101,10 +101,11 @@ Page {
             height: childrenRect.height
             spacing: Theme.itemSpacingLarge
 
-            RightCheckBox {
+            CheckDelegate {
                 id: columnCheckBox
+                width: parent.width
                 checked: bluetoothModel.powered
-                label: qsTr("Enable Bluetooth")
+                text: qsTr("Enable Bluetooth")
 
                 onClicked: {
                     bluetoothModel.powered = columnCheckBox.checked
@@ -143,11 +144,12 @@ Page {
                 }
             }
 
-            RightCheckBox {
+            CheckDelegate {
                 id: visibilityCheckBox
+                width: parent.width
                 checked: bluetoothPage._adapter ? bluetoothPage._adapter.discoverable : false
                 visible: bluetoothModel.powered
-                label: qsTr("Visibility")
+                text: qsTr("Visibility")
 
                 onClicked: {
                     if (!bluetoothPage._adapter) {

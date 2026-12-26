@@ -106,9 +106,10 @@ Page {
             onCurrentIndexChanged: batteryStatus.chargingMode = currentIndex
         }
 
-        RightCheckBox {
+        CheckDelegate {
             id: forcePowerSaveCheckBox
-            label: qsTr("Force power save")
+            width: parent.width
+            text: qsTr("Force power save")
             checked: displaySettings.powerSaveModeForced
             onClicked:{
                 displaySettings.powerSaveModeForced = forcePowerSaveCheckBox.checked

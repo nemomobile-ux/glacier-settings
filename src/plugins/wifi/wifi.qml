@@ -62,9 +62,9 @@ Page {
         id: actionColumn
         anchors.fill: parent
 
-        RightCheckBox{
+        CheckDelegate {
             id: wifiEnable
-            label: qsTr("Enable WiFi")
+            text: qsTr("Enable WiFi")
             checked: networkingModel.powered
             width: parent.width
 
