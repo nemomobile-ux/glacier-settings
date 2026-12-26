@@ -218,6 +218,7 @@ Page {
                 text: _adapter ? (_adapter.discovering) ? qsTr("Stop search") : qsTr("Start discovery") : ""
                 visible: bluetoothModel.powered
                 width: parent.width
+                primary: true
 
                 onClicked: {
                     if (_adapter.discovering) {
