@@ -37,7 +37,7 @@ Page {
         title: qsTr("Connect to")+" "+modelData.name
     }
 
-    TechnologyModel {
+    TechnologyServiceModel {
         id: networkingModel
         name: "wifi"
         property bool sheetOpened

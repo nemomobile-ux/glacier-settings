@@ -37,7 +37,7 @@ Page {
         title: modelData.name
     }
 
-    TechnologyModel{
+    TechnologyServiceModel{
         id: networkingModel
         name: "wifi"
     }

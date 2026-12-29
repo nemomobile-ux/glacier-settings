@@ -34,7 +34,7 @@ Page {
         title: qsTr("Ethernet")
     }
 
-    TechnologyModel {
+    TechnologyServiceModel {
         id: ethernetModel
         name: "ethernet"
     }

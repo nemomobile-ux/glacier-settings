@@ -41,7 +41,7 @@ Page {
     property QtObject _bluetoothManager: BluezQt.Manager
     property QtObject _adapter: _bluetoothManager.usableAdapter
 
-    TechnologyModel {
+    TechnologyServiceModel {
         id: bluetoothModel
         name: "bluetooth"
 

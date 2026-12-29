@@ -30,7 +30,7 @@ ToolButton {
     iconSource: "image://theme/wifi"
     showCounter: false
 
-    TechnologyModel {
+    TechnologyServiceModel {
         id: wifiNetworkingModel
         name: "wifi"
 

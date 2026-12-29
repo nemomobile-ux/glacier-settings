@@ -36,7 +36,7 @@ Page {
         title: qsTr("WiFi settings")
     }
 
-    TechnologyModel {
+    TechnologyServiceModel {
         id: networkingModel
         name: "wifi"
         property bool sheetOpened
