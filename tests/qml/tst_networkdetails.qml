@@ -24,6 +24,19 @@ TestCase {
         ApplicationWindow {}
     }
 
+    // A Connman NetworkService with the signal of a failed connect request
+    Component {
+        id: serviceComponent
+        QtObject {
+            property string name: "Test network"
+            property string state: "online"
+            property var ipv4: ({
+                Method: "dhcp", Address: "192.168.1.2", Netmask: "255.255.255.0", Gateway: "192.168.1.1"
+            })
+            signal connectRequestFailed(string error)
+        }
+    }
+
     function findItems(item, accept, found) {
         if (accept(item)) {
             found.push(item)
@@ -48,12 +61,13 @@ TestCase {
         return items
     }
 
-    function showPage(source) {
+    function showPage(source, service) {
         let window = createTemporaryObject(windowComponent, testCase)
         window.width = testCase.width
         window.height = testCase.height
         window.visible = true
-        let page = window.pageStack.push(Qt.resolvedUrl("../../src/plugins/" + source), { modelData: fakeService })
+        let page = window.pageStack.push(Qt.resolvedUrl("../../src/plugins/" + source),
+            { modelData: service || fakeService })
         tryVerify(function() { return !window.pageStack.busy }, 5000)
         waitForRendering(window.contentItem)
         return page
@@ -84,5 +98,13 @@ TestCase {
         verify(headings[0].font.bold, "Network info is not a heading")
         let firstField = valueItems(page)[1]
         verify(headings[0].mapToItem(page, 0, headings[0].height).y < firstField.mapToItem(page, 0, 0).y)
+    }
+
+    // The status page listens to the failed connect requests of its service without the Qt 5 handler syntax
+    function test_connect_request_failed() {
+        failOnWarning(/Connections/)
+        let service = createTemporaryObject(serviceComponent, testCase)
+        showPage("wifi/WifiStatus.qml", service)
+        service.connectRequestFailed("Operation aborted")
     }
 }

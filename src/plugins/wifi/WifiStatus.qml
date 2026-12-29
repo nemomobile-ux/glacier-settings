@@ -147,7 +147,7 @@ Page {
 
     Connections{
         target: modelData
-        onConnectRequestFailed: {
+        function onConnectRequestFailed(error) {
             console.log(error)
         }
     }
