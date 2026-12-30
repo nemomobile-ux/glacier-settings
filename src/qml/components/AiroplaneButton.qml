@@ -30,14 +30,14 @@ ToolButton {
     iconSource: "image://theme/plane"
     showCounter: false
 
-    NetworkManagerFactory {
+    NetworkManager {
         id: connMgr
     }
 
-    active: connMgr.instance.offlineMode
+    active: connMgr.offlineMode
 
     onClicked: {
-        connMgr.instance.offlineMode = !connMgr.instance.offlineMode;
+        connMgr.offlineMode = !connMgr.offlineMode;
     }
 
 }
