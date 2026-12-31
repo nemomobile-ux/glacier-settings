@@ -29,3 +29,8 @@ add_test(NAME tst_qml_navigation
     COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports
         -import ${CMAKE_CURRENT_SOURCE_DIR}/fake-navigation -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-navigation)
 set_tests_properties(tst_qml_navigation PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
+# Settings pages with fake mce, profiled, dconf and themes
+add_test(NAME tst_qml_pages
+    COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports
+        -import ${CMAKE_CURRENT_SOURCE_DIR}/fake-pages -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-pages)
+set_tests_properties(tst_qml_pages PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")

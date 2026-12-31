@@ -39,16 +39,18 @@ Page {
         defaultValue: "1"
     }
 
+    function showDimTimeout() {
+        for(var i=0; i < dimTimeoutModel.count; i++) {
+            if(dimTimeoutModel.get(i).value === displaySettings.dimTimeout) {
+                dsisplaySleepRoller.currentIndex = i
+            }
+        }
+    }
+
     DisplaySettings{
         id: displaySettings
 
-        onDimTimeoutChanged: {
-            for(var i=0; i < dimTimeoutModel.count; i++) {
-                if(dimTimeoutModel.get(i).value === displaySettings.dimTimeout) {
-                    dsisplaySleepRoller.currentIndex = i
-                }
-            }
-        }
+        onDimTimeoutChanged: displaySettingsPage.showDimTimeout()
     }
 
     ScrollDecorator{
@@ -166,6 +168,9 @@ Page {
                 onSelect: {
                     displaySettings.dimTimeout = dimTimeoutModel.get(currentItem).value
                 }
+
+                // No dimTimeoutChanged comes when mce has the default value
+                Component.onCompleted: displaySettingsPage.showDimTimeout()
             }
 
 

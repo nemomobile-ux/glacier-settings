@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: LGPL-2.0-or-later
+module Nemo.Configuration
+ConfigurationValue 1.0 ConfigurationValue.qml
