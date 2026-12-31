@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017-2022 Chupligin Sergey <neochapay@gmail.com>
+ * Copyright (C) 2017-2026 Chupligin Sergey <neochapay@gmail.com>
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Library General Public
@@ -18,15 +18,12 @@
  */
 import QtQuick 2.6
 import QtQuick.Window 2.1
-import QtPositioning 5.2
 
 import Nemo
 import Nemo.Controls
 
-import Nemo.Configuration 1.0
-
-import org.nemomobile.systemsettings 1.0
 import org.nemomobile.glacier.settings 1.0
+import org.nemomobile.glacier.settings.location 1.0
 
 import Glacier.Controls.Settings 1.0
 
@@ -39,13 +36,9 @@ Page {
         title: qsTr("Location")
     }
 
-    SatelliteModel {
-        id: satelliteModel
-        running: satelliteModel.isValid && locationSettings.gpsEnabled
-    }
-
-    LocationSettings{
-        id: locationSettings
+    LocationClient {
+        id: locationClient
+        active: locationClient.locationEnabled
     }
 
     Flickable {
@@ -62,9 +55,9 @@ Page {
                 id: locationEnable
                 width: parent.width
                 text: qsTr("Enable location")
-                checked: locationSettings.locationEnabled
+                checked: locationClient.locationEnabled
                 onClicked: {
-                    locationSettings.locationEnabled = locationEnable.checked
+                    locationClient.locationEnabled = locationEnable.checked
                 }
             }
 
@@ -72,21 +65,10 @@ Page {
                 id: gpsEnabled
                 width: parent.width
                 text: qsTr("Enable sattelites location")
-                checked: locationSettings.gpsEnabled
-                visible: locationSettings.gpsAvailable
+                checked: locationClient.gpsEnabled
+                visible: locationClient.gpsAvailable
                 onClicked: {
-                    locationSettings.gpsEnabled = gpsEnabled.checked
-                }
-            }
-
-            CheckDelegate {
-                id: gpsFlightModeEnabled
-                width: parent.width
-                text: qsTr("Use sattelites location in flight mode")
-                checked: locationSettings.gpsFlightMode
-                visible: locationSettings.gpsAvailable
-                onClicked: {
-                    locationSettings.gpsFlightMode = gpsFlightModeEnabled.checked
+                    locationClient.gpsEnabled = gpsEnabled.checked
                 }
             }
 
@@ -94,39 +76,34 @@ Page {
                 id: onlineServicesEnabled
                 width: parent.width
                 text: qsTr("Enable online location services")
-                checked: locationSettings.hereState == LocationSettings.OnlineAGpsEnabled || locationSettings.mlsEnabled || locationSettings.yandexOnlineState == LocationSettings.OnlineAGpsEnabled
-                visible: locationSettings.hereAvailable || locationSettings.mlsAvailable || locationSettings.yandexAvailable
+                checked: locationClient.mlsEnabled
                 onClicked: {
-                    if(onlineServicesEnabled.checked) {
-                        locationSettings.hereState = LocationSettings.OnlineAGpsEnabled
-                        locationSettings.yandexOnlineState = LocationSettings.OnlineAGpsEnabled
-                    } else {
-                        locationSettings.hereState = LocationSettings.OnlineAGpsDisabled
-                        locationSettings.yandexOnlineState = LocationSettings.OnlineAGpsDisabled
-                    }
-                    locationSettings.mlsEnabled = onlineServicesEnabled.checked
+                    locationClient.mlsEnabled = onlineServicesEnabled.checked
                 }
             }
 
             Label{
                 id: latitudeLabel
                 font.bold: true
-                text: qsTr("Latitude")+" : " + qsTr("unavailable")
-                visible: locationSettings.locationEnabled
+                text: qsTr("Latitude")+" : "+(locationClient.positionValid ?
+                             locationClient.latitude : qsTr("unavailable"))
+                visible: locationClient.locationEnabled
             }
 
             Label{
                 id: longitudeLabel
                 font.bold: true
-                text: qsTr("Longitude")+" : " + qsTr("unavailable")
-                visible: locationSettings.locationEnabled
+                text: qsTr("Longitude")+" : "+(locationClient.positionValid ?
+                             locationClient.longitude : qsTr("unavailable"))
+                visible: locationClient.locationEnabled
             }
 
             Label{
                 id: sourceLabel
                 font.bold: true
-                text: qsTr("Source")+" : "+printableMethod(positionSource.supportedPositioningMethods)
-                visible: locationSettings.locationEnabled
+                text: qsTr("Source")+" : "+(locationClient.provider !== "" ?
+                             locationClient.provider : qsTr("unavailable"))
+                visible: locationClient.locationEnabled
             }
 
             Rectangle{
@@ -135,7 +112,7 @@ Page {
                 height: width
                 color: "transparent"
                 clip: true
-                visible: locationSettings.gpsEnabled && satelliteModel.isValid
+                visible: locationClient.gpsEnabled && locationClient.valid
 
                 Row {
                     property int rows: 13
@@ -229,7 +206,7 @@ Page {
 
                     Repeater {
                         id: repeater
-                        model: satelliteModel
+                        model: locationClient
                         delegate: Rectangle {
                             height: satView.height
                             width: Theme.itemHeightExtraSmall
@@ -255,36 +232,10 @@ Page {
             }
         }
     }
+
     ScrollDecorator{
         id: decorator
         flickable: mainFlickable
-    }
-
-
-    PositionSource {
-        id: positionSource
-        onPositionChanged: {
-            if(!isNaN(positionSource.position.coordinate.latitude)) {
-                latitudeLabel.text = qsTr("Latitude")+" : "+positionSource.position.coordinate.latitude
-            }
-            if(!isNaN(positionSource.position.coordinate.longitude)) {
-                longitudeLabel.text = qsTr("Longitude")+" : "+positionSource.position.coordinate.longitude
-            }
-        }
-        active: locationSettings.locationEnabled && locationSettings.gpsEnabled
-        updateInterval: 10000
-    }
-
-    function printableMethod(method) {
-        if (method === PositionSource.SatellitePositioningMethods)
-            return qsTr("Satellite");
-        else if (method === PositionSource.NoPositioningMethods)
-            return qsTr("Not available")
-        else if (method === PositionSource.NonSatellitePositioningMethods)
-            return qsTr("Non-satellite")
-        else if (method === PositionSource.AllPositioningMethods)
-            return qsTr("Multiple")
-        return qsTr("source error");
     }
 
     function signalColor(signalLevel){
@@ -298,10 +249,10 @@ Page {
             return "yellow";
         }
         if(signalLevel < 30 && signalLevel >= 20) {
-            return "#ffd700";
+            return "orange";
         }
         if(signalLevel < 20 && signalLevel >= 10) {
-            return "#ffa500";
+            return "gold";
         }
         return "red";
     }

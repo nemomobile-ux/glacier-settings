@@ -19,10 +19,15 @@
 
 #include "locationsettingsplugin.h"
 
+#include "locationclient.h"
+
 #include <QFile>
+#include <QtQml>
 
 LocationSettingsPlugin::LocationSettingsPlugin(QObject* parent)
 {
+    /* Direct D-Bus client for the locationd system service */
+    qmlRegisterType<LocationClient>("org.nemomobile.glacier.settings.location", 1, 0, "LocationClient");
 }
 
 bool LocationSettingsPlugin::enabled()
