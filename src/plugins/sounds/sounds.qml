@@ -124,7 +124,7 @@ Page {
                         text: name
                         color: Theme.textColor
                         font.pixelSize: Theme.fontSizeMedium
-                        font.bold: (profile.vibraMode === index)
+                        font.bold: (vibraModeRoller.activated && vibraModeRoller.currentIndex === index)
                     }
                 }
             }
