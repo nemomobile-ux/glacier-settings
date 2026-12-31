@@ -17,6 +17,7 @@
 
 #include <QAbstractListModel>
 #include <QDBusArgument>
+#include <QDBusMessage>
 
 /*
  * Direct D-Bus client for the locationd system service.
@@ -82,8 +83,7 @@ signals:
 private slots:
     void onMasterClientCreated();
     void onPositionChanged(int fields, int timestamp, double latitude, double longitude, double altitude);
-    void onSatelliteChanged(int timestamp, int used, int visible,
-                            const QDBusArgument& usedPrn, const QDBusArgument& satInfo);
+    void onSatelliteChanged(const QDBusMessage& message);
     void onProviderChanged(const QString& name, const QString& description,
                             const QString& service, const QString& path);
     void onLocationEnabledChanged(bool enabled);

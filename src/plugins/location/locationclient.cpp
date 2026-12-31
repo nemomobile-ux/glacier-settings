@@ -194,8 +194,8 @@ void LocationClient::stopClient()
                    QStringLiteral("PositionChanged"), this,
                    SLOT(onPositionChanged(int,int,double,double,double)));
     bus.disconnect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Satellite"),
-                   QStringLiteral("SatelliteChanged"), this,
-                   SLOT(onSatelliteChanged(int,int,int,QDBusArgument,QDBusArgument)));
+                   QStringLiteral("SatelliteChanged"), QStringList(), QString(),
+                   this, SLOT(onSatelliteChanged(QDBusMessage)));
     bus.disconnect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
                    QStringLiteral("PositionProviderChanged"), this,
                    SLOT(onProviderChanged(QString,QString,QString,QString)));
@@ -216,8 +216,8 @@ void LocationClient::onMasterClientCreated()
                 QStringLiteral("PositionChanged"), this,
                 SLOT(onPositionChanged(int,int,double,double,double)));
     bus.connect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Satellite"),
-                QStringLiteral("SatelliteChanged"), this,
-                SLOT(onSatelliteChanged(int,int,int,QDBusArgument,QDBusArgument)));
+                QStringLiteral("SatelliteChanged"), QStringList(), QString(),
+                this, SLOT(onSatelliteChanged(QDBusMessage)));
     bus.connect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
                 QStringLiteral("PositionProviderChanged"), this,
                 SLOT(onProviderChanged(QString,QString,QString,QString)));
@@ -259,33 +259,38 @@ void LocationClient::onPositionChanged(int fields, int timestamp, double latitud
     emit positionChanged();
 }
 
-void LocationClient::onSatelliteChanged(int timestamp, int used, int visible,
-                                       const QDBusArgument& usedPrnArg,
-                                       const QDBusArgument& satInfoArg)
+void LocationClient::onSatelliteChanged(const QDBusMessage& message)
 {
-    Q_UNUSED(timestamp)
-    Q_UNUSED(used)
-    Q_UNUSED(visible)
+    const QVariantList arguments = message.arguments();
+    if (arguments.count() != 5)
+        return;
 
     QVector<Satellite> satellites;
     QList<int> usedPrn;
 
     /* used_prn: ai */
-    usedPrnArg.beginArray();
-    while (!usedPrnArg.atEnd()) {
+    const QDBusArgument usedArg = arguments.at(3).value<QDBusArgument>();
+    usedArg.beginArray();
+    while (!usedArg.atEnd()) {
         int prn = 0;
-        usedPrnArg >> prn;
+        usedArg >> prn;
         usedPrn.append(prn);
     }
-    usedPrnArg.endArray();
+    usedArg.endArray();
 
-    /* sat_info: a(iiii) - prn, elevation, azimuth, snr */
-    satInfoArg.beginArray();
-    while (!satInfoArg.atEnd()) {
-        satInfoArg.beginStructure();
-        int prn = 0, elevation = 0, azimuth = 0, snr = 0;
-        satInfoArg >> prn >> elevation >> azimuth >> snr;
-        satInfoArg.endStructure();
+    /* sat_info: a(idid) - prn, elevation(double), azimuth(double), snr(int) */
+    const QDBusArgument satsArg = arguments.at(4).value<QDBusArgument>();
+    satsArg.beginArray();
+    while (!satsArg.atEnd()) {
+        satsArg.beginStructure();
+        int prn = 0;
+        double elevation = 0;
+        double azimuth = 0;
+        int snr = 0;
+        satsArg >> prn >> elevation >> azimuth >> snr;
+        satsArg.endStructure();
+        Q_UNUSED(elevation)
+        Q_UNUSED(azimuth)
 
         Satellite satellite;
         satellite.identifier = prn;
@@ -293,7 +298,7 @@ void LocationClient::onSatelliteChanged(int timestamp, int used, int visible,
         satellite.inUse = usedPrn.contains(prn);
         satellites.append(satellite);
     }
-    satInfoArg.endArray();
+    satsArg.endArray();
 
     beginResetModel();
     m_satellites = satellites;
