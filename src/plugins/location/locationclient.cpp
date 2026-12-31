@@ -35,14 +35,14 @@ LocationClient::LocationClient(QObject* parent)
 
     /* Location settings changes, applied by the daemon */
     bus.connect(kSettingsService, kSettingsPath, kSettingsInterface,
-                QStringLiteral("LocationEnabledChanged"), this,
-                SLOT(onLocationEnabledChanged(bool)));
+        QStringLiteral("LocationEnabledChanged"), this,
+        SLOT(onLocationEnabledChanged(bool)));
     bus.connect(kSettingsService, kSettingsPath, kSettingsInterface,
-                QStringLiteral("GpsEnabledChanged"), this,
-                SLOT(onGpsEnabledChanged(bool)));
+        QStringLiteral("GpsEnabledChanged"), this,
+        SLOT(onGpsEnabledChanged(bool)));
     bus.connect(kSettingsService, kSettingsPath, kSettingsInterface,
-                QStringLiteral("MlsEnabledChanged"), this,
-                SLOT(onMlsEnabledChanged(bool)));
+        QStringLiteral("MlsEnabledChanged"), this,
+        SLOT(onMlsEnabledChanged(bool)));
 
     querySettings();
 }
@@ -111,7 +111,7 @@ void LocationClient::setLocationEnabled(bool enabled)
     if (enabled == m_locationEnabled)
         return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
-                            QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetLocationEnabled"), enabled);
 }
 
@@ -120,7 +120,7 @@ void LocationClient::setGpsEnabled(bool enabled)
     if (enabled == m_gpsEnabled)
         return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
-                            QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetGpsEnabled"), enabled);
 }
 
@@ -129,31 +129,28 @@ void LocationClient::setMlsEnabled(bool enabled)
     if (enabled == m_mlsEnabled)
         return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
-                            QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetMlsEnabled"), enabled);
 }
 
 void LocationClient::querySettings()
 {
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
-                            QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
 
-    QDBusReply<bool> locationEnabled =
-        settings.call(QStringLiteral("GetLocationEnabled"));
+    QDBusReply<bool> locationEnabled = settings.call(QStringLiteral("GetLocationEnabled"));
     if (locationEnabled.isValid() && locationEnabled.value() != m_locationEnabled) {
         m_locationEnabled = locationEnabled.value();
         emit locationEnabledChanged();
     }
 
-    QDBusReply<bool> gpsEnabled =
-        settings.call(QStringLiteral("GetGpsEnabled"));
+    QDBusReply<bool> gpsEnabled = settings.call(QStringLiteral("GetGpsEnabled"));
     if (gpsEnabled.isValid() && gpsEnabled.value() != m_gpsEnabled) {
         m_gpsEnabled = gpsEnabled.value();
         emit gpsEnabledChanged();
     }
 
-    QDBusReply<bool> mlsEnabled =
-        settings.call(QStringLiteral("GetMlsEnabled"));
+    QDBusReply<bool> mlsEnabled = settings.call(QStringLiteral("GetMlsEnabled"));
     if (mlsEnabled.isValid() && mlsEnabled.value() != m_mlsEnabled) {
         m_mlsEnabled = mlsEnabled.value();
         emit mlsEnabledChanged();
@@ -166,7 +163,7 @@ void LocationClient::startClient()
         return;
 
     QDBusInterface master(kMasterService, kMasterPath, kMasterService,
-                          QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
     QDBusPendingCall call = master.asyncCall(QStringLiteral("Create"));
     m_clientStarting = true;
 
@@ -191,18 +188,18 @@ void LocationClient::stopClient()
 
     QDBusConnection bus = QDBusConnection::systemBus();
     bus.disconnect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Position"),
-                   QStringLiteral("PositionChanged"), this,
-                   SLOT(onPositionChanged(int,int,double,double,double)));
+        QStringLiteral("PositionChanged"), this,
+        SLOT(onPositionChanged(int, int, double, double, double)));
     bus.disconnect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Satellite"),
-                   QStringLiteral("SatelliteChanged"), QStringList(), QString(),
-                   this, SLOT(onSatelliteChanged(QDBusMessage)));
+        QStringLiteral("SatelliteChanged"), QStringList(), QString(),
+        this, SLOT(onSatelliteChanged(QDBusMessage)));
     bus.disconnect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
-                   QStringLiteral("PositionProviderChanged"), this,
-                   SLOT(onProviderChanged(QString,QString,QString,QString)));
+        QStringLiteral("PositionProviderChanged"), this,
+        SLOT(onProviderChanged(QString, QString, QString, QString)));
 
     QDBusInterface client(kMasterService, m_clientPath,
-                           QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
-                           QDBusConnection::systemBus());
+        QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
+        QDBusConnection::systemBus());
     client.asyncCall(QStringLiteral("RemoveReference"));
 
     m_clientPath.clear();
@@ -213,25 +210,25 @@ void LocationClient::onMasterClientCreated()
     QDBusConnection bus = QDBusConnection::systemBus();
 
     bus.connect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Position"),
-                QStringLiteral("PositionChanged"), this,
-                SLOT(onPositionChanged(int,int,double,double,double)));
+        QStringLiteral("PositionChanged"), this,
+        SLOT(onPositionChanged(int, int, double, double, double)));
     bus.connect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.Satellite"),
-                QStringLiteral("SatelliteChanged"), QStringList(), QString(),
-                this, SLOT(onSatelliteChanged(QDBusMessage)));
+        QStringLiteral("SatelliteChanged"), QStringList(), QString(),
+        this, SLOT(onSatelliteChanged(QDBusMessage)));
     bus.connect(kMasterService, m_clientPath, QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
-                QStringLiteral("PositionProviderChanged"), this,
-                SLOT(onProviderChanged(QString,QString,QString,QString)));
+        QStringLiteral("PositionProviderChanged"), this,
+        SLOT(onProviderChanged(QString, QString, QString, QString)));
 
     QDBusInterface client(kMasterService, m_clientPath,
-                           QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
-                           QDBusConnection::systemBus());
+        QStringLiteral("org.freedesktop.Geoclue.MasterClient"),
+        QDBusConnection::systemBus());
     /* street level accuracy, updates wanted, all resources */
     client.asyncCall(QStringLiteral("SetRequirements"), 3, 1, true, 3);
     client.asyncCall(QStringLiteral("PositionStart"));
 
     /* Initial provider name */
     QDBusInterface master(kMasterService, kMasterPath, kMasterService,
-                           QDBusConnection::systemBus());
+        QDBusConnection::systemBus());
     QDBusPendingCall call = master.asyncCall(QStringLiteral("GetPositionProvider"));
     auto* watcher = new QDBusPendingCallWatcher(call, this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher* w) {
@@ -247,7 +244,7 @@ void LocationClient::onMasterClientCreated()
 }
 
 void LocationClient::onPositionChanged(int fields, int timestamp, double latitude,
-                                       double longitude, double altitude)
+    double longitude, double altitude)
 {
     Q_UNUSED(fields)
     Q_UNUSED(timestamp)
@@ -312,7 +309,7 @@ void LocationClient::onSatelliteChanged(const QDBusMessage& message)
 }
 
 void LocationClient::onProviderChanged(const QString& name, const QString& description,
-                                       const QString& service, const QString& path)
+    const QString& service, const QString& path)
 {
     Q_UNUSED(description)
     Q_UNUSED(service)

@@ -85,14 +85,13 @@ private slots:
     void onPositionChanged(int fields, int timestamp, double latitude, double longitude, double altitude);
     void onSatelliteChanged(const QDBusMessage& message);
     void onProviderChanged(const QString& name, const QString& description,
-                            const QString& service, const QString& path);
+        const QString& service, const QString& path);
     void onLocationEnabledChanged(bool enabled);
     void onGpsEnabledChanged(bool enabled);
     void onMlsEnabledChanged(bool enabled);
 
 private:
-    struct Satellite
-    {
+    struct Satellite {
         int identifier = 0;
         int signalStrength = 0;
         bool inUse = false;
