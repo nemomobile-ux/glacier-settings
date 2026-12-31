@@ -127,6 +127,10 @@ Page {
                         font.bold: (profile.vibraMode === index)
                     }
                 }
+
+                onSelect: function(currentItem) {
+                    profile.vibraMode = currentItem
+                }
             }
 
 
