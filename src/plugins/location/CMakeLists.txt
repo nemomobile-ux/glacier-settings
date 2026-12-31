@@ -1,7 +1,9 @@
 SET(PLUGIN location)
 
-SET(SRC ${PLUGIN}settingsplugin.cpp)
-SET(HEADERS ${PLUGIN}settingsplugin.h)
+SET(SRC ${PLUGIN}settingsplugin.cpp
+    locationclient.cpp)
+SET(HEADERS ${PLUGIN}settingsplugin.h
+    locationclient.h)
 
 SET(PLUGINS_FILES
     ${PLUGIN}.qml
