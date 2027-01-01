@@ -151,6 +151,8 @@ Page {
 
             GlacierRoller {
                 id: typeRoller
+                // GlacierRoller starts at -1, but shows the first item
+                currentIndex: 0
                 width: parent.width
                 label: qsTr("Type")
                 model: typeModel
@@ -207,6 +209,7 @@ Page {
 
                     GlacierRoller {
                         id: protoRoller
+                        currentIndex: 0
                         width: parent.width
                         label: qsTr("Protocol")
                         model: protoModel
@@ -229,6 +232,7 @@ Page {
 
                     GlacierRoller {
                         id: deviceTypeRoller
+                        currentIndex: 0
                         width: parent.width
                         label: qsTr("Device type")
                         model: deviceTypeModel
