@@ -13,3 +13,6 @@ Name[es]=Configuraciones
 Name[de]=Einstellungen
 Name[pl]=Ustawienia
 Name[sk_SK]=Nastavenia
+
+[X-Sailjail]
+Sandboxing=Disabled
