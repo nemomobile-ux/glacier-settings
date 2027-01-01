@@ -54,6 +54,16 @@ Page {
                 qsTr("Email"),
                 qsTr("Object signing")
             ]
+            delegate: GlacierRollerItem {
+                Text {
+                    height: bundleSelector.itemHeight
+                    verticalAlignment: Text.AlignVCenter
+                    text: modelData
+                    color: Theme.textColor
+                    font.pixelSize: Theme.fontSizeMedium
+                    font.bold: (bundleSelector.activated && bundleSelector.currentIndex === index)
+                }
+            }
         }
     }
 
