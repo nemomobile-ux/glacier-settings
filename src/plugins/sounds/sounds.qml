@@ -124,8 +124,12 @@ Page {
                         text: name
                         color: Theme.textColor
                         font.pixelSize: Theme.fontSizeMedium
-                        font.bold: (profile.vibraMode === index)
+                        font.bold: (vibraModeRoller.activated && vibraModeRoller.currentIndex === index)
                     }
+                }
+
+                onSelect: function(currentItem) {
+                    profile.vibraMode = currentItem
                 }
             }
 
@@ -136,7 +140,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2
@@ -153,7 +157,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2
@@ -171,7 +175,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2

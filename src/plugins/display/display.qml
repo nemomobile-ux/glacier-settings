@@ -39,16 +39,18 @@ Page {
         defaultValue: "1"
     }
 
+    function showDimTimeout() {
+        for(var i=0; i < dimTimeoutModel.count; i++) {
+            if(dimTimeoutModel.get(i).value === displaySettings.dimTimeout) {
+                dsisplaySleepRoller.currentIndex = i
+            }
+        }
+    }
+
     DisplaySettings{
         id: displaySettings
 
-        onDimTimeoutChanged: {
-            for(var i=0; i < dimTimeoutModel.count; i++) {
-                if(dimTimeoutModel.get(i).value === displaySettings.dimTimeout) {
-                    dsisplaySleepRoller.currentIndex = i
-                }
-            }
-        }
+        onDimTimeoutChanged: displaySettingsPage.showDimTimeout()
     }
 
     ScrollDecorator{
@@ -166,6 +168,9 @@ Page {
                 onSelect: {
                     displaySettings.dimTimeout = dimTimeoutModel.get(currentItem).value
                 }
+
+                // No dimTimeoutChanged comes when mce has the default value
+                Component.onCompleted: displaySettingsPage.showDimTimeout()
             }
 
 
@@ -244,17 +249,19 @@ Page {
                 text: qsTr("Scaling");
             }
 
+            // In percent: the handle shows whole numbers only
             Slider {
                 id: scaleSlider
-                value: dpScaleFactor.value == 0 ? Theme.dpScaleFactor : dpScaleFactor.value
-                from: 0.5
-                to: 2
-                stepSize: 0.1
+                value: Math.round((dpScaleFactor.value == 0 ? Theme.dpScaleFactor : dpScaleFactor.value) * 100)
+                from: 50
+                to: 200
+                stepSize: 10
+                showValue: true
                 width: parent.width
 
                 onPressedChanged: {
                     if (!pressed) {
-                        dpScaleFactor.value = value
+                        dpScaleFactor.value = value / 100
                     }
                 }
             }

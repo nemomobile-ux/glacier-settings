@@ -1,3 +1,4 @@
+#include "locationclient.h"
 #include "satellitemodel.h"
 
 #include <QCoreApplication>
@@ -16,6 +17,8 @@ public slots:
         // The platform plugin is loaded; now hide the Qt position plugins, so there is no satellite source
         QCoreApplication::setLibraryPaths(QStringList());
         qmlRegisterType<SatelliteModel>("org.nemomobile.glacier.settings", 1, 0, "SatelliteModel");
+        // The settings plugin registers it in the app; without locationd on the system bus it stays invalid
+        qmlRegisterType<LocationClient>("org.nemomobile.glacier.settings.location", 1, 0, "LocationClient");
         m_confModified = QFileInfo(LocationConf).lastModified();
     }
 
