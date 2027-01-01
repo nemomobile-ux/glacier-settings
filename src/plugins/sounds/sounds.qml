@@ -140,7 +140,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2
@@ -157,7 +157,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2
@@ -175,7 +175,7 @@ Page {
             }
 
             Slider {
-                showValue: false
+                showValue: true
                 alwaysUp: false
                 from: 0
                 to: 2
