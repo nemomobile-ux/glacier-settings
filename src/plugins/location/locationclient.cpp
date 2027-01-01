@@ -108,29 +108,27 @@ bool LocationClient::gpsAvailable() const
 
 void LocationClient::setLocationEnabled(bool enabled)
 {
-    if (enabled == m_locationEnabled)
-        return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
         QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetLocationEnabled"), enabled);
+    // The cached value can be old (no daemon at start), and the daemon sends no signal when nothing changes
+    querySettings();
 }
 
 void LocationClient::setGpsEnabled(bool enabled)
 {
-    if (enabled == m_gpsEnabled)
-        return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
         QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetGpsEnabled"), enabled);
+    querySettings();
 }
 
 void LocationClient::setMlsEnabled(bool enabled)
 {
-    if (enabled == m_mlsEnabled)
-        return;
     QDBusInterface settings(kSettingsService, kSettingsPath, kSettingsInterface,
         QDBusConnection::systemBus());
     settings.call(QStringLiteral("SetMlsEnabled"), enabled);
+    querySettings();
 }
 
 void LocationClient::querySettings()
