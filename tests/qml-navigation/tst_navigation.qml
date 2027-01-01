@@ -2,6 +2,8 @@
 import QtQuick
 import QtTest
 
+import Nemo
+
 // A choice closes or replaces the page it was made on, so Back returns to where the user came from. The main window
 // with fake plugins (tests/fake-navigation).
 TestCase {
@@ -93,6 +95,30 @@ TestCase {
         compare(window.pageStack.depth, 2)
         click(window, "Europe/Prague")
         tryCompare(window.pageStack, "depth", 1)
+        window.destroy()
+    }
+
+    function findImage(parent, source) {
+        if (parent.source !== undefined && parent.source.toString().startsWith(source)) {
+            return parent
+        }
+        for (let i = 0; i < parent.children.length; ++i) {
+            let found = findImage(parent.children[i], source)
+            if (found) {
+                return found
+            }
+        }
+        return null
+    }
+
+    // The search icon is a white theme icon: it asks for the text color, so it shows in a light theme
+    function test_timezoneSearchIcon() {
+        let window = createWindow(500, 1000)
+        window.push(Qt.resolvedUrl("../../src/plugins/datetime/SetupTimezone.qml"))
+        tryCompare(window.pageStack, "busy", false)
+        let icon = findImage(window.pageStack.currentItem, "image://theme/search")
+        verify(icon, "the time zone page shows a search icon")
+        compare(icon.source.toString(), "image://theme/search?" + Theme.textColor)
         window.destroy()
     }
 }

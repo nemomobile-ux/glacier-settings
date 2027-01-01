@@ -64,7 +64,7 @@ Page {
 
             Image {
                 id: searchLineImage
-                source: "image://theme/search"
+                source: "image://theme/search?" + Theme.textColor
                 width: height
                 height: searchLine.height
             }
