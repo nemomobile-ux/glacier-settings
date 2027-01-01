@@ -249,17 +249,19 @@ Page {
                 text: qsTr("Scaling");
             }
 
+            // In percent: the handle shows whole numbers only
             Slider {
                 id: scaleSlider
-                value: dpScaleFactor.value == 0 ? Theme.dpScaleFactor : dpScaleFactor.value
-                from: 0.5
-                to: 2
-                stepSize: 0.1
+                value: Math.round((dpScaleFactor.value == 0 ? Theme.dpScaleFactor : dpScaleFactor.value) * 100)
+                from: 50
+                to: 200
+                stepSize: 10
+                showValue: true
                 width: parent.width
 
                 onPressedChanged: {
                     if (!pressed) {
-                        dpScaleFactor.value = value
+                        dpScaleFactor.value = value / 100
                     }
                 }
             }
