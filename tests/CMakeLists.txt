@@ -18,6 +18,7 @@ add_test(NAME tst_qml_bluetooth
         -input ${CMAKE_CURRENT_SOURCE_DIR}/qml-bluetooth)
 set_tests_properties(tst_qml_bluetooth PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_CONTROLS_STYLE=Nemo")
 add_subdirectory(ut_locationpage)
+add_subdirectory(ut_locationclient)
 # The device lock page with a fake nemo-devicelock daemon
 add_test(NAME tst_qml_devicelock
     COMMAND ${QMLTESTRUNNER} -import ${CMAKE_CURRENT_BINARY_DIR}/imports
